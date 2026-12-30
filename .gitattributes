@@ -1,0 +1,5 @@
+# Keep bytes intact — the pack signature hashes raw file contents.
+* -text
+*.png binary
+*.webp binary
+*.jpg binary

@@ -1,0 +1,6 @@
+# build output (zip lives in GitHub Releases, not in git)
+/dist/
+
+# never commit signing keys
+*.pem
+/keys/

@@ -1,0 +1,56 @@
+{
+  "id": "neverness-to-everness",
+  "names": {
+    "zh-Hans": "异环",
+    "zh-Hant": "異環",
+    "en": "Neverness to Everness",
+    "ja": "Neverness to Everness",
+    "ko": "Neverness to Everness"
+  },
+  "intro": {
+    "zh-Hans": "由 Hotta Studio 开发的超自然都市开放世界角色扮演游戏。",
+    "en": "A supernatural urban open-world RPG developed by Hotta Studio."
+  },
+  "developer": {
+    "zh-Hans": "Hotta Studio",
+    "en": "Hotta Studio"
+  },
+  "version": "1.0.6",
+  "order": 100,
+  "serverCode": "CN",
+  "icon": "icon.png",
+  "exeNames": [
+    "NTEGame.exe",
+    "NTELauncher.exe",
+    "HTGame.exe"
+  ],
+  "markerDirs": [
+    "Neverness To Everness"
+  ],
+  "launch": {
+    "exe": "NTEGame.exe",
+    "args": "/autoplay"
+  },
+  "capabilities": {
+    "launch": true,
+    "gacha": false,
+    "settings": false,
+    "update": false,
+    "accounts": false,
+    "community": false,
+    "communityAutoSign": false,
+    "dataStore": false
+  },
+  "assets": {
+    "background": "assets/launcher/background.png",
+    "preferPackBackground": true,
+    "logo": "assets/launcher/logo/zh-hans.png",
+    "accentColor": "#47B2B2",
+    "switcher": {
+      "panorama": "assets/launcher/background.png",
+      "showTopLeftLogo": true,
+      "showCardLogo": true,
+      "showCardsLogo": true
+    }
+  }
+}
