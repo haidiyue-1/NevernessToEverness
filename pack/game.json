@@ -15,7 +15,7 @@
     "zh-Hans": "Hotta Studio",
     "en": "Hotta Studio"
   },
-  "version": "1.0.6",
+  "version": "1.1.0",
   "order": 100,
   "serverCode": "CN",
   "icon": "icon.png",
@@ -33,13 +33,16 @@
   },
   "capabilities": {
     "launch": true,
-    "gacha": false,
+    "gacha": true,
     "settings": false,
     "update": false,
-    "accounts": false,
-    "community": false,
-    "communityAutoSign": false,
-    "dataStore": false
+    "accounts": true,
+    "community": true,
+    "communityAutoSign": true,
+    "dataStore": false,
+    "screenshots": [
+      "NevernessToEverness"
+    ]
   },
   "assets": {
     "background": "assets/launcher/background.png",

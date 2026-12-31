@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Neverness.Plugin</AssemblyName>
+    <RootNamespace>Neverness.Plugin</RootNamespace>
+    <Version>1.1.0</Version>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <NoWarn>$(NoWarn);CS8604;CS8602;CS8600;CS8618;CS8625</NoWarn>
+  </PropertyGroup>
+
+  <!-- Host assemblies are provided by Arietta at runtime; never bundle them.
+       Point $(AriettaRepo) at a local Arietta checkout, or drop the two DLLs
+       into lib/ (see README). -->
+  <ItemGroup>
+    <Reference Include="Arietta.PluginApi">
+      <HintPath Condition="'$(AriettaRepo)' != '' and Exists('$(AriettaRepo)\plugins\Arietta.PluginApi\bin\Debug\Arietta.PluginApi.dll')">$(AriettaRepo)\plugins\Arietta.PluginApi\bin\Debug\Arietta.PluginApi.dll</HintPath>
+      <HintPath Condition="Exists('..\..\lib\Arietta.PluginApi.dll')">..\..\lib\Arietta.PluginApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Arietta">
+      <HintPath Condition="'$(AriettaRepo)' != '' and Exists('$(AriettaRepo)\src\bin\x64\Debug\Arietta.dll')">$(AriettaRepo)\src\bin\x64\Debug\Arietta.dll</HintPath>
+      <HintPath Condition="Exists('..\..\lib\Arietta.dll')">..\..\lib\Arietta.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

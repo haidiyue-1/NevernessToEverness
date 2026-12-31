@@ -4,3 +4,12 @@
 # never commit signing keys
 *.pem
 /keys/
+
+# host assemblies (build against a local Arietta checkout or drop DLLs here locally)
+/lib/
+
+# build artifacts (but NOT pack/bin/ — that DLL is a signed pack payload)
+src/**/bin/
+src/**/obj/
+tools/**/bin/
+tools/**/obj/
