@@ -314,8 +314,12 @@ internal static class NteAccountStore
         string config = Path.Combine(userData, "Config", "Config.ini");
         if (!File.Exists(config)) return null;
 
+        // 账号段 = Config.ini 里 section 名为纯数字的那一段（真实 UID），
+        // 例如 [167443321]（下面跟 Account= / NickName= / IDInfo= 等）。
+        // 不能用"第一个非空节"：第一个节是 [GENERAL]，会把它误当 UID。
         string section = "";
-        var pairs = new List<string>();
+        string accountSection = "";
+        var accountPairs = new List<string>();
         try
         {
             foreach (string line in File.ReadAllLines(config))
@@ -323,38 +327,37 @@ internal static class NteAccountStore
                 string trimmed = line.Trim();
                 if (trimmed.StartsWith('[') && trimmed.EndsWith(']'))
                 {
-                    if (section.Length > 0 && pairs.Count > 0 && uid.Length == 0)
-                    {
-                        uid = section;
-                    }
                     section = trimmed[1..^1].Trim();
-                    pairs.Clear();
                     continue;
                 }
-                if (section.Length == 0) continue;
+                if (section.Length == 0 || !IsUidSection(section)) continue;
                 int eq = trimmed.IndexOf('=');
                 if (eq < 0) continue;
                 string key = trimmed[..eq].Trim();
                 string value = trimmed[(eq + 1)..].Trim();
                 if (key.Length == 0) continue;
-                pairs.Add(key + "=" + value);
-                if (string.Equals(key, "LoginType", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(key, "Account", StringComparison.OrdinalIgnoreCase))
-                {
-                    // 出现账号段标记；记录该段作为候选 uid
-                }
-            }
-            if (section.Length > 0 && pairs.Count > 0 && uid.Length == 0)
-            {
-                uid = section;
+                accountSection = section;
+                accountPairs.Add(key + "=" + value);
             }
         }
         catch { return null; }
 
-        if (uid.Length == 0) return null;
-        string canonical = string.Join("\n", pairs.OrderBy(s => s, StringComparer.Ordinal));
-        byte[] digest = SHA256.HashData(Encoding.UTF8.GetBytes(section + "\n" + canonical));
+        if (accountSection.Length == 0) return null;
+        uid = accountSection;
+        string canonical = string.Join("\n", accountPairs.OrderBy(s => s, StringComparer.Ordinal));
+        byte[] digest = SHA256.HashData(Encoding.UTF8.GetBytes(accountSection + "\n" + canonical));
         return Convert.ToHexString(digest)[..16];
+    }
+
+    /// <summary>账号节判定：section 名是纯数字（真实 UID），如 "167443321"。</summary>
+    private static bool IsUidSection(string section)
+    {
+        if (section.Length == 0) return false;
+        foreach (char c in section)
+        {
+            if (c < '0' || c > '9') return false;
+        }
+        return true;
     }
 
     private static string ReadUid()
